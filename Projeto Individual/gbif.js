@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const data = await response.json();
         if (!Array.isArray(data.results)) {
-          throw new Error('A resposta do GBIF nao contem uma lista de registros.');
+          throw new Error('A resposta do GBIF não contém uma lista de registros.');
         }
 
         const uniqueSpecies = panel.dataset.uniqueSpecies !== 'false';
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (observations.length === 0) {
-          status.textContent = 'Nenhum registro com localizacao foi encontrado neste momento.';
+          status.textContent = 'Nenhum registro com localização foi encontrado neste momento.';
           return;
         }
 
@@ -64,11 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
             .filter((value, index, values) => value && values.indexOf(value) === index)
             .join(', ');
           const locationText = document.createElement('p');
-          locationText.textContent = `Local: ${location || 'nao informado'}`;
+          locationText.textContent = `Local: ${location || 'não informado'}`;
 
           const year = record.year || (record.eventDate && record.eventDate.match(/\b\d{4}\b/)?.[0]);
           const dateText = document.createElement('p');
-          dateText.textContent = `Ano: ${year || 'nao informado'}`;
+          dateText.textContent = `Ano: ${year || 'não informado'}`;
 
           const recordLink = document.createElement('a');
           recordLink.href = `https://www.gbif.org/occurrence/${encodeURIComponent(record.key)}`;
@@ -83,11 +83,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         results.replaceChildren(...cards);
         status.textContent = uniqueSpecies
-          ? `${cards.length} especies com registros de ocorrencia.`
-          : `${cards.length} registros de ocorrencia.`;
+          ? `${cards.length} espécies com registros de ocorrência.`
+          : `${cards.length} registros de ocorrência.`;
       } catch (error) {
-        console.error('Nao foi possivel carregar os registros do GBIF:', error);
-        status.textContent = 'Nao foi possivel carregar os registros agora. Verifique sua conexao e tente novamente.';
+        console.error('Não foi possível carregar os registros do GBIF:', error);
+        status.textContent = 'Não foi possível carregar os registros agora. Verifique sua conexão e tente novamente.';
       } finally {
         reloadButton.disabled = false;
       }

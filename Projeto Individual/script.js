@@ -3,17 +3,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initStudyNavigation();
   initUserNavigation();
 
-  const page = window.location.pathname.split('/').pop() || 'index.html';
+  const page = (window.location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '');
 
-  if (page === 'login.html') initLoginPage();
-  if (page === 'cadastro.html') initRegisterPage();
-  if (page === 'index.html' || page === '') initHomePage();
+  if (page === 'login') initLoginPage();
+  if (page === 'cadastro') initRegisterPage();
+  if (page === 'index') initHomePage();
 });
 
 function initStudyNavigation() {
   document.querySelectorAll('.page-navigation').forEach((navigation) => {
     ['jogos.html', 'conta.html'].forEach((href) => {
-      const links = [...navigation.querySelectorAll(`a[href="${href}"]`)];
+      const links = findNavigationLinks(navigation, href);
       links.slice(1).forEach((link) => link.remove());
 
       if (links.length === 0) {
@@ -29,7 +29,7 @@ async function initUserNavigation() {
   if (!mainNav) return;
 
   ['jogos.html', 'conta.html'].forEach((href) => {
-    const links = [...mainNav.querySelectorAll(`a[href="${href}"]`)];
+    const links = findNavigationLinks(mainNav, href);
     links.slice(1).forEach((link) => link.remove());
 
     if (links.length === 0) {
@@ -75,6 +75,17 @@ async function initUserNavigation() {
   } catch (error) {
     console.error('Falha ao carregar o usuário conectado:', error);
   }
+}
+
+function findNavigationLinks(navigation, href) {
+  const targetUrl = new URL(href, window.location.href);
+  const normalizePath = (pathname) => pathname.replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
+  const targetPath = normalizePath(targetUrl.pathname);
+
+  return [...navigation.querySelectorAll('a[href]')].filter((link) => {
+    const linkUrl = new URL(link.getAttribute('href'), window.location.href);
+    return linkUrl.origin === targetUrl.origin && normalizePath(linkUrl.pathname) === targetPath;
+  });
 }
 
 function initGlobalFeatures() {
